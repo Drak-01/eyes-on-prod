@@ -52,13 +52,17 @@ docker exec -it <conteneur-postgres> \
   psql -U monitoring -d postgres -c "SELECT count(*) FROM pg_stat_activity;"
 ```
 
-## 2. Stocker le secret dans `.env`
+## 2. Renseigner la connexion dans `.env`
 
-Ajouter au fichier `.env` du projet (déjà en `chmod 600`) :
+Ajouter au fichier `.env` du projet (déjà en `chmod 600`, non versionné) :
 
 ```env
+POSTGRES_MONITORING_URI=<conteneur-postgres>:5432/<base>?sslmode=disable
+POSTGRES_MONITORING_USER=monitoring
 POSTGRES_MONITORING_PASSWORD=<secret-fort>
 ```
+
+Les noms d'hôte, de base et de rôle restent ainsi hors du dépôt.
 
 ## 3. Ajouter l'exporteur dans `docker-compose.yml`
 
@@ -69,8 +73,8 @@ services:
     container_name: postgres-exporter-hakilox
     restart: unless-stopped
     environment:
-      DATA_SOURCE_URI: "<conteneur-postgres>:5432/postgres?sslmode=disable"
-      DATA_SOURCE_USER: "monitoring"
+      DATA_SOURCE_URI: "${POSTGRES_MONITORING_URI}"
+      DATA_SOURCE_USER: "${POSTGRES_MONITORING_USER}"
       DATA_SOURCE_PASS: "${POSTGRES_MONITORING_PASSWORD}"
     expose:
       - "9187"

@@ -25,8 +25,6 @@ services:
     restart: unless-stopped
     ports:
       - "3008:3000"
-    env_file:
-      - .env
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
@@ -61,8 +59,8 @@ services:
     container_name: postgres-exporter-hakilox
     restart: unless-stopped
     environment:
-      DATA_SOURCE_URI: "postgres:5432/portfolio?sslmode=disable"
-      DATA_SOURCE_USER: "hakilox_monitoring"
+      DATA_SOURCE_URI: "${POSTGRES_MONITORING_URI}"
+      DATA_SOURCE_USER: "${POSTGRES_MONITORING_USER}"
       DATA_SOURCE_PASS: "${POSTGRES_MONITORING_PASSWORD}"
     expose:
       - "9187"
