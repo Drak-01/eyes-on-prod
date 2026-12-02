@@ -41,6 +41,7 @@ scrape_configs:
       - targets:
           - 'https://hakilox.com/'
           - 'https://djigitech.site/'
+          - 'https://fangagym.com'
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -48,3 +49,8 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: blackbox-exporter:9115
+
+# Maintenant pour un serveur distance à travers le wireguard
+  - job_name: 'VPS-OVH'
+    scrape_configs: 
+    - targets: ['10.8.0.1:9100']
