@@ -52,5 +52,5 @@ scrape_configs:
 
 # Maintenant pour un serveur distance à travers le wireguard
   - job_name: 'VPS-OVH'
-    scrape_configs: 
+    static_configs: 
     - targets: ['10.8.0.1:9100']

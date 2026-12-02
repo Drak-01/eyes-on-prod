@@ -32,3 +32,4 @@ curl -fsS --max-time 5 -o /dev/null -w 'HTTP %{http_code}\n' http://10.8.0.1:910
   scrape_interval: 15s
   static_configs:
     - targets: ['10.8.0.1:9100']
+
