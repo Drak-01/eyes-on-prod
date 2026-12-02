@@ -3,3 +3,4 @@
 *.env
 !.env.example
 ./docker/prometheus/prometheus.prod.yml
+/docker/prometheus/prometheuse.prod.yml
