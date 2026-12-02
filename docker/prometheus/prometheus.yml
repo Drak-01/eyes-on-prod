@@ -39,9 +39,8 @@ scrape_configs:
       module: [http_2xx]
     static_configs:
       - targets:
-          - 'https://hakilox.com/'
-          - 'https://djigitech.site/'
-          - 'https://fangagym.com'
+          - 'https://name.com'
+          - 'https://name1.com'
     relabel_configs:
       - source_labels: [__address__]
         target_label: __param_target
@@ -53,4 +52,7 @@ scrape_configs:
 # Maintenant pour un serveur distance à travers le wireguard
   - job_name: 'VPS-OVH'
     static_configs: 
-    - targets: ['10.8.0.1:9100']
+    - targets: ['IP:9100']
+  - job_name: 'cadvisor-ovh'
+    static_configs: 
+    - targets: ['IP:8080']
